@@ -1,0 +1,17 @@
+.active-menu {
+    background-color: #1AAE88;
+}
+
+.loading {
+    position: absolute;
+    
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0,0,0,0.2);
+    background-image: url('../image/loader.gif');
+    top: 0;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: 80px 80px;
+}

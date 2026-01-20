@@ -1,0 +1,2 @@
+RewriteEngine on
+RewriteRule ^item/(.*)?$ /edit_plan.php?Editid=$1

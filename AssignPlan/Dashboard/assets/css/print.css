@@ -1,0 +1,9 @@
+table.dataTable tbody th, table.dataTable tbody td {
+	padding: 2px !important;
+	}
+	
+	
+tr.pending *  {
+        color: #ff00006b !important;
+    font-weight: 800;
+}

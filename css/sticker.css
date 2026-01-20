@@ -1,0 +1,22 @@
+#upload_form{
+width: 450px;
+height: auto;
+border: 1px solid #ccc;
+display: block;
+-webkit-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+-moz-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+margin-top: 55px;
+font-size: 14px;
+padding-bottom: 15px;
+margin-left: 50px;
+height: 250px;
+}
+
+      #menu_id_11{
+      background-color: #1AAE88;
+      }
+
+.menu-items:hover{
+    background-color: #1AAE88;
+}

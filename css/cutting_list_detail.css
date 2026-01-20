@@ -1,0 +1,52 @@
+.cut_list_div .plan_table{
+	margin-left: 30%;
+	font-size: 14px;	
+	width: 90%;
+}
+
+.plan_table td{
+	padding: 10px;
+}
+.cutting_plan_input{
+	margin-left: 10px;
+}
+
+.cutting_plan_ul li{
+	display: block;
+	width: 100%;
+
+}
+
+.plan_tabel_ul {
+    margin-left: 5px;
+}
+
+/*.plan_tabel_ul{*/
+	/*display: inline-block;*/
+/*}*/
+
+/*.plan_tabel_ul li{*/
+	/*width: 100%;*/
+/*}*/
+.h3_heading {
+	text-align: center;
+}
+
+.prod_info_table_class{
+	font-size: 12px;
+	width: 98%;
+	border: 1px solid #ccc;
+	margin: 25px 0px 0px 0px;
+}
+
+.prod_info_table_class td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.show_containt_list {
+    margin-left: 14px;
+}
+.complet_list_table{
+	margin-left: -540px;
+}

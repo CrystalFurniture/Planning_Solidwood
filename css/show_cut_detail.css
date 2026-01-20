@@ -1,0 +1,34 @@
+.show_product_list_table {
+	border: 1px solid #ccc;
+	width: 550px;
+	margin-bottom: 50px;
+	margin-left: 0px;
+	font-size: 12px;
+	text-align: center;
+}
+
+
+
+.show_product_list_table td{
+	padding: 8px 0px;
+}
+
+.show_product_list_table tr{
+	border-bottom: 1px solid #ccc ;
+
+}
+
+.list_btn_detail{
+	margin-top: 65px;
+}
+
+.show_detail_table{
+	margin-top: 20px;
+}
+
+.show_product_list_table .file_list_input{
+	width: 65px;
+	height: 25px;
+	/*padding-left: 15px;*/
+
+}

@@ -1,0 +1,514 @@
+<?php
+ include('conn.php');
+
+?>
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+   <meta http-equiv="refresh" content="300" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,500,500i,600,600i,700,700i&amp;subset=latin-ext">
+        	
+  <link rel="stylesheet" type="text/css" href=" https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.5.6/css/buttons.dataTables.min.css">
+
+    <!-- Dashboard Core -->
+    <link href="assets/css/dashboard.css" rel="stylesheet" />
+    <script src="assets/js/dashboard.js"></script>
+    <!-- c3.js Charts Plugin -->
+	
+<!--===============================================================================================-->	
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Crystal Service App">
+
+<link rel="shortcut icon" sizes="16x16" href="dashboard.png">
+<link rel="shortcut icon" sizes="196x196" href="dashboard.png">
+<link rel="apple-touch-icon-precomposed" href="dashboard.png">
+	
+	
+	<style>
+ /* Style the tab */
+.tab {
+  overflow: hidden;
+  border: 1px solid #ccc;
+  background-color: #f1f1f1;
+}
+
+/* Style the buttons inside the tab */
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  transition: 0.3s;
+  font-size: 17px;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+  background-color: #ddd;
+}
+
+/* Create an active/current tablink class */
+.tab button.active {
+  background-color: #ccc;
+}
+
+
+.tabcontent {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-top: none;
+}
+table.dataTable {
+    width: 100% !important;
+}
+
+</style>
+	
+	
+  </head>
+  <body class="">
+    <div class="page">
+      <div class="page-main">
+
+	  <div class="my-3 my-md-5">
+          <div class="container">
+            <div class="page-header">
+			  
+			 <a href="index.php" >
+			 <h1 class="page-title" style="padding-right: 20px;">
+					<i class="fa fa-home" aria-hidden="true"></i>
+              </h1>
+			  </a>
+
+              <h1 class="page-title">
+                Dashboard
+              </h1>
+            </div>
+			<div class="tab">
+				<button class="tablinks" onclick="planTab(event, 'Assigned')">Assigned</button>
+				<button class="tablinks" onclick="planTab(event, 'Unassigned')">Unassigned</button>
+				<button class="tablinks" onclick="planTab(event, 'Completed')">Completed</button>
+			</div>
+				<div id="Assigned" class="tabcontent" style="display: block;">
+                <div class="card">
+                  <div class="table-responsive">
+                    <table class="table table-hover table-outline table-vcenter text-nowrap card-table" id="assign" data-page-length='100' >
+                      <thead>
+                        <tr>
+                          <th class="text-center w-1">Sr No</th>
+                          <th>Plan No</th>
+                          <th>Start Date</th>
+                           <th  style="display: none;">Plan Details</th>
+                         
+                          <th>Current Status</th>
+                          <th class="text-center">No. Of Revised</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+					  	<?php 
+							$query = mysqli_query($conn, "SELECT * from tbl_assign ta inner join plan_tbl pt on ta.pln_id = pt.plan_id where ta.packing != 1 ORDER BY STR_TO_DATE('ta.cut_date','%d-%m-%Y') ASC "); 
+
+							$counter = 1;
+							error_reporting(E_ALL);
+
+							while ($row = mysqli_fetch_array($query)) {
+								
+								$bar = 0;
+								if($row['packing'] == 1 ){
+									$bar = 100;
+									$status = 'Packing';
+									$next = 'Done';
+									$color = "#34a939"; 
+								}
+								else if($row['assembly'] == 1 ){
+									$bar = 80;
+									$status="Assembly";
+									
+									if($row['pack_user'] != "0" ){
+									$next = 'Packing in Process';
+									$color = "#34a939";
+									}else{
+										$next = 'Packing  Not Assigned';
+										$color = "#ff4a4a";
+									}
+								}
+								else if($row['cnc'] == 1 ){
+									$bar = 60;
+									$status = 'CNC';
+									
+									if($row['assembly_user'] != "0" ){
+									$next = 'Assembly in Process';
+									$color = "#34a939";
+									}else{
+										$next = 'Assembly  Not Assigned ';
+										$color = "#ff4a4a";
+									}
+								}
+								else if($row['binding'] == 1 ){
+									$bar = 40;
+									$status = 'Edge Binding';
+									
+									if($row['cnc_user'] != "0" ){
+									$next = 'CNC in Process';
+									$color = "#34a939";
+									}else{
+										$next = 'CNC  Not Assigned ';
+										$color = "#ff4a4a";
+									}
+								}
+								else if($row['cut'] == 1 ){
+									$bar = 20;
+									$status = 'Cutting';
+									
+									if($row['bind_user'] != "0" ){
+									$next = 'Edge Binding in Process';
+									$color = "#34a939";
+									}else{
+										$next = 'Edge Binding  Not Assigned ';
+										$color = "#ff4a4a";
+									}
+								}
+								else {
+									$bar = 1;
+									$status = 'Cutting';
+									
+									
+										$next = 'Cutting  In Process';
+										$color = "#34a939";
+									
+								}
+					?>
+
+					  
+                        <tr>
+                          <td class="text-center">
+                            <div class="avatar d-block">
+                              <span><?php echo $counter++; ?></span>
+                            </div>
+                          </td>
+                          <td>
+                            <a href="PlanUser.php?plan=<?php echo base64_encode(serialize($row['plan_num']));?>">  <div style="text-transform:Capitalize"><?php echo $row["plan_num"] ?></div> </a>
+                          
+                          </td>
+                           
+                          <td>
+                             <div style="text-transform:Capitalize"><?php echo $row["cut_date"] ?></div> 
+                          
+                          </td>
+                          <td style="display: none;">
+							 <div > <?php echo $row["plan_details"] ?></div>
+                          
+                          </td>
+                          
+						   <td class="text-center">
+							  <div class="progress">
+								<div class="progress-bar progress-bar-animated progress-bar-striped" role="progressbar" aria-valuenow="<?php echo $bar; ?>" aria-valuemin="0" aria-valuemax="100" style="width:<?php echo $bar; ?>%; background-color:<?php echo $color; ?>">
+								  <div class="text-bar"><div   style="font-weight: 700; color: #FFF; padding: 10px; letter-spacing: 2px;"><?php echo $next; ?> </div></div>
+								</div>
+							  </div>
+                          </td>
+
+						   
+                          <td class="text-center">
+						  <?php
+							$sql=mysqli_query($conn,"SELECT * FROM revise_plan where plan_num = '".$row['plan_num']."'");
+					
+							$rowcount=mysqli_num_rows($sql);
+							  ?>
+							<a href="RevisedView.php?plan=<?php echo base64_encode(serialize($row['plan_num'])); ?>">  
+							<div class="mx-auto chart-circle chart-circle-xs" data-value="1" data-thickness="2" data-color="blue">
+                              <div class="chart-circle-value"><?php echo $rowcount; ?></div>
+                            </div>
+							</a>
+							
+                          </td>
+                        </tr>
+							<?php } ?>
+                      </tbody>
+                    </table>
+ 
+                 </div>
+                </div>
+				</div>
+
+				<div id="Unassigned" class="tabcontent">
+                <div class="card">
+                  <div class="table-responsive">
+                    <table class="table table-hover table-outline table-vcenter text-nowrap card-table" id="unassign" data-page-length='100' >
+                      <thead>
+                        <tr>
+                          <th class="text-center w-1">Sr No</th>
+                          <th>Plan No</th>
+                          <th  style="display: none;">Plan Details</th>
+                          <th>Created On</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+					  <?php
+					  $i = 1;
+					  $result = mysqli_query($conn,"SELECT * FROM plan_tbl WHERE plan_id NOT IN (SELECT pln_id FROM tbl_assign) order by plan_id DESC");
+						
+						while ($sql = mysqli_fetch_array($result)) {
+					?>
+                        <tr>
+                          <td class="text-center">
+                            <div class="avatar d-block">
+                              <span><?php echo $i++; ?></span>
+                            </div>
+                          </td>
+                          <td>
+                             <a href="PlanUser.php?plan=<?php echo base64_encode(serialize($sql['plan_num']));?>">  <div style="text-transform:Capitalize"><?php echo $sql["plan_num"] ?></div> </a>
+                          </td>
+                          <td style="display: none;">
+							 <div > <?php echo $sql["plan_details"] ?></div>
+                          
+                          </td>
+                          
+                          
+						   <td>
+							  <div style="text-transform:Capitalize"><?php echo $sql['plan_date'];?></div>
+                          </td>
+
+                        </tr>
+						
+						<?php } ?>
+
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+ 				</div>
+
+				<div id="Completed" class="tabcontent">
+                <div class="card">
+                  <div class="table-responsive">
+                    <table class="table table-hover table-outline table-vcenter text-nowrap card-table" id="complete" data-page-length='100' >
+                      <thead>
+                        <tr>
+                          <th class="text-center w-1">Sr No</th>
+                          <th>Plan No</th>
+                          <th  style="display: none;">Plan Details</th>
+                         
+                          <th>Current Status</th>
+                          <th class="text-center">No. Of Revised</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+					  	<?php 
+							$query = mysqli_query($conn, "SELECT * from tbl_assign ta inner join plan_tbl pt on ta.pln_id = pt.plan_id where ta.packing = 1 ORDER BY ta.pln_id ASC ");
+
+							$counter = 1;
+							error_reporting(E_ALL);
+
+							while ($row = mysqli_fetch_array($query)) {
+								
+								$bar = 0;
+								if($row['packing'] == 1 ){
+									$bar = 100;
+									$status = 'Packing';
+									$next = 'Done';
+									$color = "#34a939"; 
+								}
+					?>
+
+					  
+                        <tr>
+                          <td class="text-center">
+                            <div class="avatar d-block">
+                              <span><?php echo $counter++; ?></span>
+                            </div>
+                          </td>
+                          <td>
+                            <a href="PlanUser.php?plan=<?php echo base64_encode(serialize($row['plan_num']));?>">  <div style="text-transform:Capitalize"><?php echo $row["plan_num"] ?></div> </a>
+                          
+                          </td>
+                           
+                          <td style="display: none;">
+							 <div > <?php echo $row["plan_details"] ?></div>
+                          
+                          </td>
+                          
+                           
+						   <td class="text-center">
+							  <div class="progress">
+								<div class="progress-bar progress-bar-animated progress-bar-striped" role="progressbar" aria-valuenow="<?php echo $bar; ?>" aria-valuemin="0" aria-valuemax="100" style="width:<?php echo $bar; ?>%; background-color:<?php echo $color; ?>">
+								  <div class="text-bar"><div   style="font-weight: 700; color: #FFF; padding: 10px; letter-spacing: 2px;"><?php echo $next; ?> </div></div>
+								</div>
+							  </div>
+                          </td>
+
+						   
+                          <td class="text-center">
+						  <?php
+							$sql=mysqli_query($conn,"SELECT * FROM revise_plan where plan_num = '".$row['plan_num']."'");
+					
+							$rowcount=mysqli_num_rows($sql);
+							  ?>
+							<a href="RevisedView.php?plan=<?php echo base64_encode(serialize($row['plan_num'])); ?>">  
+							<div class="mx-auto chart-circle chart-circle-xs" data-value="1" data-thickness="2" data-color="blue">
+                              <div class="chart-circle-value"><?php echo $rowcount; ?></div>
+                            </div>
+							</a>
+							
+                          </td>
+                        </tr>
+							<?php } ?>
+                      </tbody>
+                    </table>
+ 
+                 </div>
+                </div>
+				</div>
+
+
+			<script>
+			function planTab(evt, status) {
+			  var i, tabcontent, tablinks;
+			  tabcontent = document.getElementsByClassName("tabcontent");
+			  for (i = 0; i < tabcontent.length; i++) {
+				tabcontent[i].style.display = "none";
+			  }
+			  tablinks = document.getElementsByClassName("tablinks");
+			  for (i = 0; i < tablinks.length; i++) {
+				tablinks[i].className = tablinks[i].className.replace(" active", "");
+			  }
+			  document.getElementById(status).style.display = "block";
+			  evt.currentTarget.className += " active";
+			}
+			</script>
+			   
+
+			
+            <div class="row row-cards row-deck">
+          </div>
+        </div>
+      </div>
+
+  
+<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/1.5.6/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.flash.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.html5.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.print.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.colVis.min.js"></script>
+  
+  
+
+  <script>
+ $(document).ready(function() {
+    $('#assign').DataTable( {
+        dom: 'Bfrtip',
+		"columnDefs": [
+				{ "searchable": false, "targets": [0,1,2,5] }
+			  ],
+        buttons: [
+            {
+                extend: 'copyHtml5',
+                exportOptions: {
+                    columns: [ 0, ':visible' ]
+                }
+            },
+            {
+                extend: 'excelHtml5',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'print',
+                exportOptions: {
+                    columns: [ 0, 1, 2, 4, 5 ]
+                }
+            } ,
+            'colvis'
+        ]
+    } );
+} );
+
+ $(document).ready(function() {
+    $('#unassign').DataTable( {
+        dom: 'Bfrtip',
+		"columnDefs": [
+				{ "searchable": false, "targets": [0,1,3] }
+			  ],
+        buttons: [
+            {
+                extend: 'copyHtml5',
+                exportOptions: {
+                    columns: [ 0, ':visible' ]
+                }
+            },
+            {
+                extend: 'excelHtml5',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'print',
+                exportOptions: {
+                    columns: [ 0, 1, 3 ]
+                }
+            }/* ,
+            'colvis' */
+        ]
+    } );
+} );
+
+ $(document).ready(function() {
+    $('#complete').DataTable( {
+        dom: 'Bfrtip',
+		"columnDefs": [
+				{ "searchable": false, "targets": [0,1,3,4] }
+			  ],
+        buttons: [
+            {
+                extend: 'copyHtml5',
+                exportOptions: {
+                    columns: [ 0, ':visible' ]
+                }
+            },
+            {
+                extend: 'excelHtml5',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'print',
+                exportOptions: {
+                    columns: [ 0, 1, 3, 4 ]
+                }
+            } ,
+            'colvis' 
+        ]
+    } );
+} );
+
+ setTimeout(function(){
+   window.location.reload();
+}, 300000);
+
+  </script>
+
+  </body>
+</html>

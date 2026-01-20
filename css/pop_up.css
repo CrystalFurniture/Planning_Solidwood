@@ -1,0 +1,193 @@
+.del_prod{
+  float: right;
+  top: 0;
+  cursor: pointer;
+
+  width: 20px;
+height: 20px;
+}
+
+.close_item_pdf{
+  float: right;
+  top: 0;
+  cursor: pointer;
+
+  width: 20px;
+height: 20px;
+}
+
+
+.content_span{
+
+  font-family: lato;
+}
+
+.edit_item_img{
+  width: 15px;
+height: 15px;
+}
+
+.show_containt_list{
+ z-index: 9;
+position: fixed;
+display: block;
+background: rgb(255, 255, 255);
+width: 1050px;
+/*height: auto;
+*/
+
+overflow-y: visible;
+overflow-x: auto;
+min-height: 100px;
+max-height: 500px;
+
+
+border: 1px solid #ccc;
+display: block;
+-webkit-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+-moz-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+/* margin-top: -205px; */
+font-size: 14px;
+padding-bottom: 15px;
+margin-left: 240px;
+
+top: 50px;
+
+}
+
+
+
+
+
+.file_span_class{
+  cursor: pointer;
+ /* margin-left: 60px;
+*/
+
+}
+.file_span_class:hover{
+  color: #0000ff;
+  text-decoration: underline;
+}
+
+
+.prod_name_class{
+  cursor: pointer;
+
+}
+
+.prod_name_class:hover{
+  text-decoration: underline;
+  color: #0000ff;
+}
+#add_product{
+	width: 430px;
+}
+
+
+#navcontainer input{
+width: 200px;
+margin-top: -10px;
+}
+#navcontainer button{
+margin-top: -10px;	
+} 
+
+
+#navcontainer ul
+{
+margin: 0;
+padding: 0;
+list-style-type: none;
+text-align: center;
+}
+
+#navcontainer ul li { display: inline; }
+
+#navcontainer ul li a
+{
+text-decoration: none;
+padding: .2em 1em;
+color: #fff;
+background-color: #036;
+}
+
+#navcontainer ul li a:hover
+{
+color: #fff;
+background-color: #369;
+}
+
+
+/* -----------------------------          pop_up input tag css             ----------------------------------------*/
+
+
+.input_tag{
+  
+}
+
+.tbl_content input{
+  background-color: #fff;
+border: none;
+cursor: pointer;
+width: 70px;
+}
+
+@-moz-document url-prefix() { 
+  
+
+
+.show_containt_list{
+ z-index: 9;
+position: fixed;
+display: block;
+background: rgb(255, 255, 255);
+width: 1050px;
+/*height: auto;
+*/
+
+overflow-y: visible;
+overflow-x: auto;
+min-height: 100px;
+max-height: 500px;
+
+
+border: 1px solid #ccc;
+display: block;
+-webkit-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+-moz-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.50);
+/* margin-top: -205px; */
+font-size: 14px;
+/*padding-bottom: 15px;
+*/margin-left: 240px;
+
+top: 89px;
+
+}  
+
+.tbl_content{
+  
+  }
+
+  .tbl_content td{
+    border: 1px solid #ddd; 
+    font-family: helvetica;
+  }
+
+#check td{
+    border: 1px solid #ddd; 
+    font-family: helvetica;
+  }
+  #check1 td{
+    border: 1px solid #ddd;
+    font-family: helvetica; 
+  }
+
+  #add_product td{
+    border: 1px solid #ddd; 
+    font-family: helvetica;
+  }
+
+}

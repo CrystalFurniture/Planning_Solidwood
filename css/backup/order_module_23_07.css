@@ -1,0 +1,204 @@
+#inner_content{
+  margin-left: 160px;
+}
+#product_list_table_main{
+border: 1px solid #ccc;	
+
+  width: 740px;
+  margin-bottom: 50px;
+  margin-left: 20px;
+}
+#product_list_table_main input[type="text"]{
+height: 25px;
+width: 50px;
+
+}
+.product_list_table{
+	border: 1px dotted #ccc;
+}
+
+
+.item_desc_td{
+  width: 160px;
+}
+
+
+li{
+/*	display: inline-block;
+*/  width: 295px;
+  list-style: none;
+}
+li select {
+  width: 230px;	
+}
+
+#btn_div{
+margin-bottom: 50px;
+}
+
+#no_item_span table{
+border: 1px solid #ccc;
+}
+
+.item_description_span{
+  width: 150px;
+}
+
+#select_party_name{
+	height: 250px;
+width: 230px;
+}
+
+#order_number_li{
+  margin-top: 0px;
+}
+
+#order_number{
+	height: 80px;
+}
+
+
+#product_color_li{
+  margin-top: 0px;
+}
+
+#select_product_color{
+	height: 80px;
+}
+
+#select_order_ul{
+  margin: 0 0 10px 0px;
+}
+
+
+.product_order_li{/*
+position: absolute;
+*/}
+
+#order_date_li{
+
+}
+
+#product_table_div{
+
+    position: absolute;
+  margin-left: 385px;
+  top: 75px;
+}
+
+
+
+/*------------------ cutting module css code start here -------------------------*/
+
+
+	#navcontainer{
+		margin-bottom: 100px;
+	}
+ 
+
+.new_h3{
+	margin: 0px;
+font-size: 2em;
+text-transform: uppercase;
+font-family: Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+font-weight: lighter;
+line-height: 1.1;
+color: inherit;
+text-align: center;
+padding-bottom: 15px;
+}
+
+
+
+#navcontainer ul
+{
+margin: 0;
+padding: 0;
+list-style-type: none;
+}
+
+#navcontainer a
+{
+display: block;
+color: #FFF;
+background-color: #036;
+width: 100%;
+padding: 3px 12px 3px 8px;
+text-decoration: none;
+border-bottom: 1px solid #fff;
+font-weight: bold;
+}
+
+#navcontainer a:hover
+{
+background-color: #369;
+color: #FFF;
+}
+
+#navcontainer li li a
+{
+display: block;
+color: #FFF;
+background-color: #69C;
+width: 100%;
+padding: 3px 3px 3px 17px;
+text-decoration: none;
+border-bottom: 1px solid #fff;
+font-weight: normal;
+}
+
+.plan_list_a  span{
+	cursor: pointer;
+}
+
+.plan_layout_li span{
+	cursor: pointer;	
+}
+
+#complit_task_list_ul{
+	width: 100%;
+}
+
+input{
+            margin-top:20px;
+            font-size:16px;
+            font-weight: bold;
+            padding:5px 10px;
+       }
+
+ #complit_task_list_box
+      {
+            margin:50px auto;
+            width:500px;
+            color:#fff;
+            padding:10px;
+            margin-top: 50px;
+            background: #C2185B;
+       }
+ .get_delete_party{
+    margin-left: 40px;
+  position: absolute;
+ }
+
+/* -------------        End here                  ----------------*/
+
+
+
+/*---------------- Litting module css start here  -----------------------------*/
+
+#edit_order_list_table{
+  width: 750px;
+}
+
+#edit_plan_table{
+  width: 950px;
+   margin-bottom: 50px;
+}
+
+#edit_plan_table td{
+  height: 40px;
+}
+
+
+
+/*---------------------  Litting module css end here   -------------------------*/

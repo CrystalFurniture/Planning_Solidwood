@@ -1,0 +1,665 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+}
+
+
+#backgroundPopup {
+    z-index:1;
+    position: fixed;
+    display:none;
+    height:100%;
+    width:100%;
+    background:#000000;
+    top:0px;
+    left:0px;
+}
+
+
+#page_heading {
+    background-color: #1a1a1a;
+    margin-left: -88;
+    height: 40px;
+    width: 92%;
+    position: absolute;
+}
+
+
+
+#page_heading .heading_span{
+    position: absolute;
+    font-size: 28px;
+    font-family: Helvetica;
+    top: 8px;
+    margin-left: -183px;
+    color: #fff;
+}
+
+
+#toPopup {
+    font-family: "lucida grande",tahoma,verdana,arial,sans-serif;
+    background: none repeat scroll 0 0 #FFFFFF;
+    border: 10px solid #ccc;
+    border-radius: 3px 3px 3px 3px;
+    color: #333333;
+    display: none;
+    font-size: 14px;
+    left: 50%;
+    margin-left: -402px;
+    position: fixed;
+    top: 20%;
+    width: 800px;
+    z-index: 2;
+}
+
+
+
+.associate_entry td{
+
+}
+
+
+
+
+
+
+
+#toPopup1 {
+    font-family: "lucida grande",tahoma,verdana,arial,sans-serif;
+    background: none repeat scroll 0 0 #FFFFFF;
+    border: 10px solid #ccc;
+    border-radius: 3px 3px 3px 3px;
+    color: #333333;
+    display: none;
+    font-size: 14px;
+    left: 50%;
+    margin-left: -402px;
+    position: fixed;
+    top: 20%;
+    width: 800px;
+    z-index: 2;
+}
+
+
+div.loader {
+    background: url("../img/loading.gif") no-repeat scroll 0 0 transparent;
+    height: 32px;
+    width: 32px;
+    display: none;
+    z-index: 9999;
+    top: 40%;
+    left: 50%;
+    position: absolute;
+    margin-left: -10px;
+}
+div.close {
+    background: url("../img/closebox.png") no-repeat scroll 0 0 transparent;
+    bottom: 0px;
+    cursor: pointer;
+    float: right;
+    height: 30px;
+    left: 0px;
+    position: relative;
+    width: 30px;
+}
+span.ecs_tooltip {
+    background: none repeat scroll 0 0 #000000;
+    border-radius: 2px 2px 2px 2px;
+    color: #FFFFFF;
+    display: none;
+    font-size: 11px;
+    height: 16px;
+    opacity: 0.2;
+    padding: 4px 3px 2px 5px;
+    position: absolute;
+    right: -62px;
+    text-align: center;
+    top: -51px;
+    width: 93px;
+}
+span.arrow {
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #000000;
+    display: block;
+    height: 1px;
+    left: 40px;
+    position: relative;
+    top: 3px;
+    width: 1px;
+}
+div#popup_content {
+    margin: 4px 7px;
+}
+
+div#popup_content1 {
+    margin: 4px 7px;
+}
+
+.prev_next_month{
+
+    width: auto; */
+-moz-box-shadow: inset 0px 1px 0px 0px #ffffff;
+    -webkit-box-shadow: inset 0px 1px 0px 0px #ffffff;
+    box-shadow: inset 0px 1px 0px 0px #ffffff;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #ededed), color-stop(1, #dfdfdf));
+    background: -moz-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -webkit-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -o-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -ms-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: linear-gradient(to bottom, #ededed 5%, #dfdfdf 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ededed', endColorstr='#dfdfdf',GradientType=0);
+    background-color: #ededed;
+    -moz-border-radius: 6px;
+    -webkit-border-radius: 6px;
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
+    display: inline-block;
+    cursor: pointer;
+    color: #777777;
+    font-family: arial;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 19px;
+    text-decoration: none;
+    text-shadow: 0px 1px 0px #ffffff;
+}
+
+.notification_msg{
+    text-align: center;
+    min-width: 200px;
+    height: 22px;
+    background-color: #d5ffdf;
+    position: absolute;
+    border-radius: 5px;
+    box-shadow: 0px 0px 25px #999;
+    padding: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+    color: #777;
+    font-weight: bold;
+    font-family: Arial;
+    font-size: 14px;
+    left: 40%;
+    z-index: 100;
+    top: 30%;
+}
+.menu-items{
+    background-color: #000;
+    cursor: pointer;
+    /*border-bottom: 1px solid #354b69;
+     *
+     */
+    padding-left: 8px!important;
+}
+.menu-items:hover{
+    background-color: #1AAE88;
+}
+a{
+    text-decoration: none;
+
+}
+
+.chat_users_main_div{
+    width: 200;
+    height: 100%;
+    background-color: #EDF0F5;
+    position: absolute;
+    right: 1px;
+    overflow-y: scroll;
+}
+
+.chat_users_inner_div{
+    background-color: #e0e0e0;
+    padding: 3px 7px 3px 7px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+}
+.chat_users_inner_div:hover{
+    background-color: #c5c5c5;
+}
+.chat_users_inner_div img{
+    width: 32px;
+    height: 32px;
+    vertical-align: middle;
+}
+.chat_user_name{
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.chat_main_div{
+    width: 50%;
+    height: 425px;
+    border: 10px solid  #bbb;
+    border-radius: 6px;
+    margin-left: 20%;
+    margin-top: 7%;
+    position: absolute;
+
+
+}
+
+.chat_box_header{
+    border-bottom: 1px solid #999;
+    padding: 7px;
+    background-color: #EDF0F5;
+}
+
+.chat_content{
+    height: 290px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    overflow-y: scroll;
+
+}
+.chat_options{
+    height: 75px;
+    background-color: #fff;
+}
+
+.chat_txt{
+    width: 80%;
+    height: 50px;
+    margin-top: 12px;
+    margin-left: 10px;
+    border-radius: 3px;
+    min-width: 80%;
+    float: left;
+    padding: 5px;
+}
+
+.msg_send_btn{
+    width: 100px;
+    height: 40px;
+    margin-top: 17px;
+    margin-left: 5px;
+    cursor: pointer;
+    background-color: #09f;
+    color: #fff;
+    outline: none;
+    font-weight: bold;
+    border: 0;
+    border-radius: 3px;
+}
+.msg_status{
+    font-size: 12px;
+    color: #aaa;
+    border-bottom: 1px solid #999;
+    text-align: center;
+    font-style: italic;
+    height: 16px;
+}
+
+
+/***********Settings.php*******************************/
+
+.tab_div{
+    width: 60%;
+    height: 350px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    margin-left: 20%;
+    margin-top: 5%;
+}
+.tabs{
+    border: 1px solid #999;
+}
+
+.tabs_btn{
+    min-width: 100px;
+    height: 35px;
+    background-color: #fff;
+    color: #777;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border: 1px solid #999;
+
+}
+
+.tab_div table td{
+    padding: 7px;
+}
+
+.ajax_btn{
+    min-width: 100px;
+    height: 30px;
+    background-color: #09f;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+}
+/*******************************************************************/
+
+
+/**********Loader**************/
+#bowlG{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background-color:#FFEDE0;
+    width:100px;
+    padding:5px;
+    padding-bottom:10px;
+    border:2px solid #C25502;
+    border-radius:3px;
+    left:45%;
+    top:40%;
+    z-index:100;
+    display:none;
+}
+
+#bowl_ringG{
+    position:absolute;
+    width:15px;
+    height:15px;
+    border:3px solid #C25502;
+    -moz-border-radius:15px;
+    -webkit-border-radius:15px;
+    -ms-border-radius:15px;
+    -o-border-radius:15px;
+    border-radius:15px;
+}
+
+.ball_holderG{
+    position:absolute;
+    width:4px;
+    height:15px;
+    left:6px;
+    top:0px;
+    -moz-animation-name:ball_moveG;
+    -moz-animation-duration:0.7s;
+    -moz-animation-iteration-count:infinite;
+    -moz-animation-timing-function:linear;
+    -webkit-animation-name:ball_moveG;
+    -webkit-animation-duration:0.7s;
+    -webkit-animation-iteration-count:infinite;
+    -webkit-animation-timing-function:linear;
+    -ms-animation-name:ball_moveG;
+    -ms-animation-duration:0.7s;
+    -ms-animation-iteration-count:infinite;
+    -ms-animation-timing-function:linear;
+    -o-animation-name:ball_moveG;
+    -o-animation-duration:0.7s;
+    -o-animation-iteration-count:infinite;
+    -o-animation-timing-function:linear;
+    animation-name:ball_moveG;
+    animation-duration:0.7s;
+    animation-iteration-count:infinite;
+    animation-timing-function:linear;
+}
+
+.ballG{
+    position:absolute;
+    left:0px;
+    top:-4px;
+    width:6px;
+    height:6px;
+    background:#FFFFFF;
+    -moz-border-radius:5px;
+    -webkit-border-radius:5px;
+    -ms-border-radius:5px;
+    -o-border-radius:5px;
+    border-radius:5px;
+}
+
+@-moz-keyframes ball_moveG{
+    0%{
+        -moz-transform:rotate(360deg)}
+
+    100%{
+        -moz-transform:rotate(0deg)}
+
+}
+
+@-webkit-keyframes ball_moveG{
+    0%{
+        -webkit-transform:rotate(360deg)}
+
+    100%{
+        -webkit-transform:rotate(0deg)}
+
+}
+
+@-ms-keyframes ball_moveG{
+    0%{
+        -ms-transform:rotate(360deg)}
+
+    100%{
+        -ms-transform:rotate(0deg)}
+
+}
+
+@-o-keyframes ball_moveG{
+    0%{
+        -o-transform:rotate(360deg)}
+
+    100%{
+        -o-transform:rotate(0deg)}
+
+}
+
+@keyframes ball_moveG{
+    0%{
+        transform:rotate(360deg)}
+
+    100%{
+        transform:rotate(0deg)}
+
+}
+.status{
+    margin-left:30px;font-weight:bold;color:#C25502;
+    font-size:14px;
+}
+/*********Loader ends********************/
+
+.status_notify{
+    z-index: 2;
+    min-width: 200px;
+    min-height: 17px;
+    font-size: 14px;
+    text-align: center;
+    position: absolute;
+    top: 23%;
+    left: 43%;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border: 1px solid rgb(255, 0, 0);
+    padding: 5px; background-color: rgb(255, 235, 232);
+    display: none;
+}
+
+/********************************************************************************/
+
+.custom_table table {
+    overflow:hidden;
+    border:1px solid #d3d3d3;
+    background:#fefefe;
+    width:70%;
+    margin:5% auto 0;
+    -moz-border-radius:5px; /* FF1+ */
+    -webkit-border-radius:5px; /* Saf3-4 */
+    border-radius:5px;
+    -moz-box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    -webkit-box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.custom_table	th,.custom_table td {padding:10px 10px 18px; text-align:center; }
+
+.custom_table	th {padding-top:10px; text-shadow: 1px 1px 1px #fff; background:#e8eaeb;}
+
+.custom_table	td {border-top:1px solid #e0e0e0; border-right:1px solid #e0e0e0;}
+
+.custom_table	td {border-top:1px solid #e0e0e0; border-right:1px solid #e0e0e0;}
+tr.odd-row td {background:#f6f6f6;}
+
+.custom_table	td.first, .custom_table th.first {text-align:left}
+
+.custom_table	td.last {border-right:none;}
+
+/*
+Background gradients are completely unnessary but a neat effect.
+*/
+
+.custom_table	td {
+    background: -moz-linear-gradient(100% 25% 90deg, #fefefe, #f9f9f9);
+    background: -webkit-gradient(linear, 0% 0%, 0% 25%, from(#f9f9f9), to(#fefefe));
+}
+
+.custom_table	tr.odd-row td {
+    background: -moz-linear-gradient(100% 25% 90deg, #f6f6f6, #f1f1f1);
+    background: -webkit-gradient(linear, 0% 0%, 0% 25%, from(#f1f1f1), to(#f6f6f6));
+}
+
+.custom_table	th {
+    background: -moz-linear-gradient(100% 20% 90deg, #e8eaeb, #ededed);
+    background: -webkit-gradient(linear, 0% 0%, 0% 20%, from(#ededed), to(#e8eaeb));
+}
+
+/*
+I know this is annoying, but we need dditional styling so webkit will recognize rounded corners on background elements.
+Nice write up of this issue: http://www.onenaught.com/posts/266/css-inner-elements-breaking-border-radius
+
+And, since we've applied the background colors to td/th element because of IE, Gecko browsers also need it.
+*/
+
+.custom_table	tr:first-child th.first {
+    -moz-border-radius-topleft:5px;
+    -webkit-border-top-left-radius:5px; /* Saf3-4 */
+}
+
+.custom_table	tr:first-child th.last {
+    -moz-border-radius-topright:5px;
+    -webkit-border-top-right-radius:5px; /* Saf3-4 */
+}
+
+.custom_table	tr:last-child td.first {
+    -moz-border-radius-bottomleft:5px;
+    -webkit-border-bottom-left-radius:5px; /* Saf3-4 */
+}
+
+.custom_table	tr:last-child td.last {
+    -moz-border-radius-bottomright:5px;
+    -webkit-border-bottom-right-radius:5px; /* Saf3-4 */
+}
+
+
+/***********************************************************************************/
+
+.order_page_main_div{
+    background-color: #fff;
+    width: 92%;
+}
+
+.order_block_1{
+    width: 99%;
+    padding-top: 5px;
+    border: 1px solid #999;
+    margin-top: 5px;
+    border-radius: 3px;
+}
+
+.order_block_2_left{
+    width: 99%;
+    border: 1px solid #999;
+    margin-top: 15px;
+    border-radius: 3px;
+
+}
+
+.order_block_2_right{
+    width: 49%;
+    border: 1px solid #999;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+}
+
+.order_block_3{
+    width: 36%;
+    border: 1px solid #999;
+    margin-top: 5px;
+    margin-right: 3px;
+    border-radius: 3px;
+    float: right;
+}
+.order_block_4_left{
+    width: 49%;
+    height: 150px;
+    border: 1px solid #999;
+    margin-top: 15px;
+    border-radius: 3px;
+    float: left;
+}
+.order_block_4_right{
+    width: 50%;
+    height: 150px;
+    border: 1px solid #999;
+    margin-top: 15px;
+    border-radius: 3px;
+    float: right;
+}
+.custom_label{
+    font-size: 12px;
+}
+
+.order_block_1_table{
+
+}
+
+.order_block_1_table td,
+.order_block_2_table_left td,
+.order_block_2_table_right td,
+.order_block_3_table td
+{
+    padding-left: 10px;
+}
+
+.account_table_center{
+    position:absolute;
+    padding:5px;
+    padding-bottom:10px;
+    border:2px solid #CCC;
+    border-radius:3px;
+    left:15%;
+    top:15%;
+    z-index:100;
+
+}
+.account_list{
+    position:absolute;
+    padding:5px;
+    padding-bottom:10px;
+    border:2px solid #CCC;
+    border-radius:3px;
+    left:62%;
+    top:15%;
+    z-index:100;
+    width: 410px;
+}
+
+#wating_flight_status {
+    position:absolute;
+    width:200px;
+    height:15px;
+    background-color:#FFEDE0;
+    width:100px;
+    padding:5px;
+    padding-bottom:10px;
+    border:2px solid #C25502;
+    border-radius:3px;
+    left:45%;
+    top:40%;
+    z-index:100;
+    display:none;
+}

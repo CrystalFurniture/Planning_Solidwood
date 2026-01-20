@@ -1,0 +1,289 @@
+#inner_content{
+  margin-left: 120px;
+}
+.product_list_table{
+  border: 1px solid #ccc;	
+  width: 950px;
+  margin-bottom: 50px;
+  margin-left: 160px;
+  font-size: 12px;
+}
+
+.product_list_table input[type="text"]
+{
+  height: 25px;
+  width: 50px;
+  font-size: 12px;
+}
+.product_list_table{
+	border: 1px dotted #ccc;
+  /*text-align: center;*/
+}
+.select_order_div
+{
+  width: 450px;
+}
+.show_product_list_table
+{
+  border: 1px solid #ccc; 
+  width: 750px;
+  margin-bottom: 50px;
+  margin-left: 0px;
+  font-size: 12px;
+}
+.show_product_list_table input[type="text"]{
+  height: 25px;
+  width: 50px;
+  font-size: 12px;
+
+}
+.show_product_list_table{
+  border: 1px dotted #ccc;
+  /*text-align: center;*/
+}
+
+#reset,#btnprocess,#edit_ord_btn{
+  font-size: 12px;
+
+}
+#edit_ord_btn{
+  margin-left: 40px;
+} 
+.top-menu-btn-div{
+  margin-bottom: 15px;
+}
+.item_desc_td{
+}
+
+.h3_heading{
+  text-align: center;
+}
+
+
+li{
+/*	display: inline-block;
+*/  
+padding-left:10px;
+width: 295px;
+list-style: none;
+}
+li select {
+  width: 175px;	
+}
+
+#btn_div{
+  margin-bottom: 50px;
+}
+
+#no_item_span table{
+  border: 1px solid #ccc;
+}
+
+.item_description_span{
+  width: 150px;
+}
+
+#select_party_name{
+	padding-left:10px;
+	height: 450px;
+  width: 175px;
+}
+
+#order_number_li{
+  margin-top: 0px;
+}
+
+#order_number{
+	height: 550px;
+}
+
+
+#product_color_li{
+  margin-top: 0px;
+}
+
+#select_product_color{
+	height: 300px;
+}
+
+#select_order_ul{
+  margin: 0 0 10px 0px;
+}
+
+
+.tr_plan_heading{
+  background-color: #E0F2F1;
+  border-color: #E0F2F1;
+  text-align: center;
+}
+
+.plan_name_span{
+  display: block;
+  /*width: 200px;*/
+
+  float: right;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+
+}
+
+.plan_name_span_del{
+  display: block;
+  float: left;
+
+}
+
+.product_order_li{/*
+position: absolute;
+*/}
+
+#order_date_li{
+}
+#product_list_table_main td{
+  padding: 5px;
+}
+
+.edit_ord_btn_div{
+  margin-top: -95px;
+  margin-left: 25px;
+}
+
+#product_table_div{
+  /*  z-index: -1;*/
+  position: absolute;
+  margin-left: 410px;
+  /*margin-left: 550px;*/
+
+  top: 25px;
+}
+
+.edit_tbl_span_bold
+{
+  font-weight: bold;
+}
+
+#order_number_li{
+  margin-top: -475px;
+  margin-left: 185px;
+}
+
+#product_color_li{
+  margin-top: 0px;
+  margin-left: 185px;
+}
+#order_date_li {
+  margin-left: 185px;
+}
+
+
+
+
+
+
+
+/*------------------ cutting module css code start here -------------------------*/
+
+
+
+
+
+
+
+#navcontainer{
+  margin-bottom: 100px;
+}
+
+
+.new_h3{
+	margin: 0px;
+  font-size: 2em;
+  text-transform: uppercase;
+  font-family: Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-weight: lighter;
+  line-height: 1.1;
+  color: inherit;
+  text-align: center;
+  padding-bottom: 15px;
+}
+#navcontainer ul
+{
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+#navcontainer a
+{
+  display: block;
+  color: #FFF;
+  background-color: #036;
+  width: 100%;
+  padding: 3px 12px 3px 8px;
+  text-decoration: none;
+  border-bottom: 1px solid #fff;
+  font-weight: bold;
+}
+
+#navcontainer a:hover
+{
+  background-color: #369;
+  color: #FFF;
+}
+
+#navcontainer li li a
+{
+  display: block;
+  color: #FFF;
+  background-color: #69C;
+  width: 100%;
+  padding: 3px 3px 3px 17px;
+  text-decoration: none;
+  border-bottom: 1px solid #fff;
+  font-weight: normal;
+}
+
+.plan_list_a  span{
+	cursor: pointer;
+}
+
+.plan_layout_li span{
+	cursor: pointer;	
+}
+
+#complit_task_list_ul{
+	width: 100%;
+}
+
+input{
+  margin-top:20px;
+  font-size:16px;
+  font-weight: bold;
+  padding:5px 10px;
+}
+
+#complit_task_list_box
+{
+  margin:50px auto;
+  width:500px;
+  color:#fff;
+  padding:10px;
+  margin-top: 50px;
+  background: #C2185B;
+}
+.get_delete_party{
+  margin-left: 40px;
+  position: absolute;
+}
+/* -------------        End here                  ----------------*/
+/*---------------- Litting module css start here  -----------------------------*/
+#edit_order_list_table{
+  width: 950px;
+}
+#edit_plan_table{
+  width: 950px;
+  margin-bottom: 50px;
+}
+#edit_plan_table td{
+  height: 40px;
+}
+/*---------------------  Litting module css end here   -------------------------*/
