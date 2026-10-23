@@ -143,84 +143,67 @@ table.dataTable>tbody>tr.child ul.dtr-details {
 							$counter = 1;
 							error_reporting(E_ALL);
 
-							while ($row = mysqli_fetch_array($query)) {
-								
-								$bar = 0;
-								if($row['packing'] == 1 ){
-									$bar = 100;
-									$status = 'Packing';
-									$next = 'Done';
-									$color = "#34a939"; 
-								}
-								else if($row['assembly'] == 1 ){
-									$bar = 80;
-									$status="Assembly";
-									
-									if($row['pack_user'] != "0" ){
-									$next = 'Packing in Process';
-									$color = "#34a939";
-									}else{
-										$next = 'Packing  Not Assigned';
-										$color = "#ff4a4a";
-									}
-								}
-								else if($row['painting'] == 1 ){
-									$bar = 60;
-									$status = 'Painting';
-									
-									if($row['assembly_user'] != "0" ){
-									$next = 'Packing  Not Assigned';
-									$color = "#34a939";
-									}else{
-										$next = 'Packing  Not Assigned ';
-										$color = "#ff4a4a";
-									}
-								}
-								else if($row['cnc'] == 1 ){
-									$bar = 45;
-									$status = 'CNC';
-									
-									if($row['paint_user'] != "0" ){
-									$next = 'Packing  Not Assigned';
-									$color = "#34a939";
-									}else{
-										$next = 'Packing  Not Assigned ';
-										$color = "#ff4a4a";
-									}
-								}
-								else if($row['binding'] == 1 ){
-									$bar = 30;
-									$status = 'Edge Binding';
-									
-									if($row['cnc_user'] != "0" ){
-									$next = 'Packing  Not Assigned';
-									$color = "#34a939";
-									}else{
-										$next = 'Packing  Not Assigned ';
-										$color = "#ff4a4a";
-									}
-								}
-								else if($row['cut'] == 1 ){
-									$bar = 30;
-									$status = 'Polish';
-									
-									if($row['bind_user'] != "0"){
-									$next = 'Polish in Process';
-									$color = "#34a939";
-									}else{
-										$next = 'Polish  Not Assigned ';
-										$color = "#ff4a4a";
-									}
-								}
-								else {
-									$bar = 1;
-									$status = 'Cutting';
-									
-									
-										$next = 'Wood Work  In Process';
-										$color = "#34a939";
-									
-								}
+					while ($row = mysqli_fetch_array($query)) {
+
+    $bar = 0;
+    $status = '';
+    $next = '';
+    $color = '';
+
+    // 3) Packing completed
+    if ($row['packing'] == 1) {
+
+        $bar = 100;
+        $status = 'Packing';
+        $next = 'Packing Completed';
+        $color = "#34a939";
+
+    // 3) Packing stage (after polish completed)
+    } else if ($row['binding'] == 1) {
+
+        $bar = 80;
+        $status = 'Packing';
+
+        if ($row['pack_user'] == "0" || $row['pack_user'] == 0 || $row['pack_user'] == "" || $row['pack_user'] == NULL) {
+            $next = 'Packing Not Assigned';
+            $color = "#ff4a4a";
+        } else {
+            $next = 'Packing In Process';
+            $color = "#43a048";
+        }
+
+    // 2) Polish stage (after woodwork completed)
+    } else if ($row['cut'] == 1) {
+
+        $bar = 30;
+        $status = 'Polish';
+
+        if ($row['bind_user'] == "0" || $row['bind_user'] == 0 || $row['bind_user'] == "" || $row['bind_user'] == NULL) {
+            $next = 'Polish Not Assigned';
+            $color = "#ff4a4a";
+        } else {
+            $next = 'Polish In Process';
+            $color = "#4d2be4";
+        }
+
+    // 1) Woodwork stage (initial)
+    } else {
+
+        $bar = 1;
+        $status = 'Woodwork';
+
+        // when woodwork station accepts plan => cut_user != 0 means woodwork in process
+        if ($row['cut_user'] == "0" || $row['cut_user'] == 0 || $row['cut_user'] == "" || $row['cut_user'] == NULL) {
+            $next = 'Woodwork Not Assigned';
+            $color = "#ff4a4a";
+        } else {
+            $next = 'Woodwork In Process';
+            $color = "#34a939";
+        }
+    }
+
+    // ... your html/echo continues
+
 					?>
 
 					  

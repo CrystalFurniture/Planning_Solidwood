@@ -126,7 +126,12 @@ error_reporting(E_ALL);
 		        
 		        $row_detail = mysqli_fetch_assoc($detailFetched);
 		        $detail_id  = $row_detail['item_no_id'];
-		        
+
+		        // Existing line created without OrderItemId (manual / xls upload) - link it to the imported order item
+		        if (trim($row_detail['OrderItemId']) == '' || $row_detail['OrderItemId'] == '0') {
+		            mysqli_query($conn, 'UPDATE ' . SALE_ORDER_DETAILS . ' SET OrderItemId = "' . $OrderItemId . '" WHERE item_no_id = "' . $detail_id . '"');
+		        }
+
 		    } else {
 		        $stmt = 'INSERT INTO ' . SALE_ORDER_DETAILS . ' (order_id, OrderItemId, item_code,item_description,item_size,item_color_id,item_qty,production_qty,item_bal_qty,item_std) VALUES ("' . $order_id . '", "' . $OrderItemId . '", "' . $productName . '", "' . $productDesc . '", "' . $productSize . '", "' . $color_id . '", "' . $productQty . '", "' . $productBalQty . '", "' . $productBalQty . '", "S")';
 		        

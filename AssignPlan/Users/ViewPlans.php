@@ -352,7 +352,7 @@ $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
 						<td><?php echo $row["plan_num"] ?></td>
 						<td><?php 
 						
-								if($sql["plant"] == 'Cutting')
+								if($sql["plant"] == 'Wood Work')
 								{
 								echo $row["cut_date"];
 								}
@@ -382,7 +382,7 @@ $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
 						<td><?php 
 								
 						
-								if($sql["plant"] == 'Cutting')
+								if($sql["plant"] == 'Wood Work')
 								{
 								echo $row["complete_cutDate"];
 								}
@@ -413,7 +413,7 @@ $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
 								  <td class="center">
 											<?php 
 						
-								if($sql["plant"] == 'Cutting' && $row["cut"] == '0')
+								if($sql["plant"] == 'Wood Work' && $row["cut"] == '0')
 								{ ?>
 								<button class='btn btn-danger '>Incomplete </button>
 								<?php }
@@ -448,7 +448,7 @@ $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
 									
 								}
 								// Complete Plans
-								else if($sql["plant"] == 'Cutting' && $row["cut"] == '1')
+								else if($sql["plant"] == 'Wood Work' && $row["cut"] == '1')
 								{ ?>
 								<button class='btn btn-success '>Complete </button>
 								<?php }

@@ -2,7 +2,7 @@
         include_once('../conn.php');
 $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 
-	$planNum = "plan#".$_POST['plan'];
+	$planNum = "SW-plan#".$_POST['plan'];
 	
 	error_reporting(0);
 	
@@ -14,7 +14,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 
 	
 ?>
-                     <div class="field-wrap " style="padding: 5px;">
+                    <div class="field-wrap " style="padding: 5px;">
 					<label class= "form-inline">Commitment Date  : </label>
 					<input class="form-control datepicker" type="text" name="Date" value="<?= ($row['commitmentDate'] != '')? $row['commitmentDate'] : date('d-m-Y'); ?>" style="width: unset; display: inline;" id="<?= $row["plan_id"]; ?>"/>
 					</div>
@@ -26,7 +26,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 					<?php
                         $prod_info = json_decode($row['plan_details'],true);
 						
-                        //echo "<pre>"; print_r($prod_info); echo "</pre>";
+                        // echo "<pre>"; print_r($prod_info); echo "</pre>";
 
 							  $result = [];
 							foreach($prod_info as $v) {
@@ -114,6 +114,8 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 									
 								$stmt = mysqli_query($conn, "SELECT pd.* FROM `product_details` pd INNER JOIN product_name pn ON pd.prod_detail_id = pn.prod_id WHERE pd.prod_material_type LIKE '%PACKING%' AND REPLACE(prod_name,' ', '') = '".$prod."'ORDER BY pd.prod_copies ASC");
  
+
+                                // echo "SELECT pd.* FROM `product_details` pd INNER JOIN product_name pn ON pd.prod_detail_id = pn.prod_id WHERE pd.prod_material_type LIKE '%PACKING%' AND REPLACE(prod_name,' ', '') = '".$prod."'ORDER BY pd.prod_copies ASC";
 									 while($rows = mysqli_fetch_assoc($stmt)){
 									?>
                                 <tr>
@@ -165,6 +167,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 									
 								$stmt = mysqli_query($conn, "SELECT pd.* FROM `product_details` pd INNER JOIN product_name pn ON pd.prod_detail_id = pn.prod_id WHERE pd.prod_material_type LIKE '%Edgebanding%' AND REPLACE(prod_name,' ', '') = '".$prod."'ORDER BY pd.prod_copies ASC");
  
+
 									 while($rows = mysqli_fetch_assoc($stmt)){
 									?>
                                 <tr>

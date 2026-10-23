@@ -13,7 +13,7 @@
  include('conn.php');
   include("includes/session.php"); 
 $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
-error_reporting(0);
+
 	$result = mysqli_query($conn,"SELECT * FROM tbl_plant WHERE p_id = '".$_SESSION['machine_id']."'");
 	$sql = mysqli_fetch_assoc($result);
  ?>
@@ -85,11 +85,10 @@ error_reporting(0);
 						
 						 $result = mysqli_query($conn,"SELECT p_id FROM tbl_plant WHERE p_id = '".$_SESSION['machine_id']."'");
 								$sql = mysqli_fetch_assoc($result);
-
-						$query = mysqli_query($conn, "SELECT plan_num, plan_details, as_id from tbl_assign ta inner join plan_tbl pt on ta.pln_id = pt.plan_id where ta.packing = 1 AND pack_user = '".$_SESSION['user_id']."' AND (plan_num NOT LIKE '%KITCHEN%' AND plan_num NOT LIKE '%RPL%' )  AND (STR_TO_DATE(REPLACE(ta.complete_packDate, '/', '-'), '%d-%m-%Y') > '2022-04-03') ORDER BY as_id DESC LIMIT 0, 200 "); 
+							$query = mysqli_query($conn, "SELECT plan_num, plan_details, as_id from tbl_assign ta inner join plan_tbl pt on ta.pln_id = pt.plan_id where ta.packing = 1 AND pack_user = '".$_SESSION['user_id']."' AND (plan_num NOT LIKE '%KITCHEN%' AND plan_num NOT LIKE '%RPL%' ) AND (STR_TO_DATE(REPLACE(ta.complete_packDate, '/', '-'), '%d-%m-%Y') > '2022-04-03') ORDER BY as_id DESC LIMIT 0, 200 "); 
 
 							$counter = 1;
-							error_reporting(E_ALL);
+							error_reporting(0);
 
 							while ($row = mysqli_fetch_assoc($query)) {
 				
@@ -99,7 +98,7 @@ error_reporting(0);
 								
 								foreach ($details as $key => $value) {
 								 
-								$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Factory) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$row["plan_num"]."' ");
+								$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Mahalgaon) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$row["plan_num"]."' ");
 						
 								$sqlNew = mysqli_fetch_assoc($resultNew);
 										
@@ -107,7 +106,7 @@ error_reporting(0);
 										
 								//echo $return;
 								
-								if($value['product_qty'] - $return > 0){
+								if(($value['product_qty'] - $return) > 0){
 									
 										$data[] = $row;
 	

@@ -113,7 +113,7 @@
 						}
 					}
 			
-				else if($sql["plant"] == 'EdgeBinding'){
+				else if($sql["plant"] == 'Polish'){
 					
 						// Updataing Completion
 						$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' AND  bind_done='0'");
@@ -222,28 +222,45 @@
 					foreach($partyName as $i => $vals){
 						
 						if($product_qty[$i] != '0' && $product_qty[$i] != ''){
-						
-							
+
+							// Plan JSON may lack ItemOrderId (older plans / orders not created via Import) - fetch it from the order line
+							if(!isset($ItemId[$i]) || trim($ItemId[$i]) == '' || $ItemId[$i] == '0'){
+								$ItemId[$i] = 0;
+								$fgOrder = mysqli_real_escape_string($conn, trim($order_id[$i]));
+								$fgItem  = mysqli_real_escape_string($conn, str_replace(' ', '', $product_name[$i]));
+								$fgColor = mysqli_real_escape_string($conn, trim($color[$i]));
+
+								$sqlId = mysqli_query($conn, "SELECT sod.OrderItemId FROM sale_order_tbl sot INNER JOIN sale_order_details sod ON sod.order_id = sot.order_id
+															LEFT JOIN product_color_tbl pct ON pct.product_color_id = sod.item_color_id
+															WHERE sot.order_num = '".$fgOrder."' AND REPLACE(sod.item_code, ' ', '') = '".$fgItem."'
+															AND sod.OrderItemId IS NOT NULL AND sod.OrderItemId != '' AND sod.OrderItemId != '0'
+															ORDER BY (TRIM(pct.product_color) = '".$fgColor."') DESC, sod.item_no_id ASC LIMIT 1");
+
+								if($sqlId && $rowId = mysqli_fetch_assoc($sqlId)){
+									$ItemId[$i] = $rowId['OrderItemId'];
+								}
+							}
+
 						$sqlp = mysqli_query($connectPHP,'INSERT INTO tbl_finishedgoods(fg_partyName, fg_orderNum, fg_productName, fg_Mahalgaon, fg_productionDate, fg_plan_num, fg_productKey, fg_PackUser, fg_ItemId)
 						VALUES ("'.$vals.'", "'.$order_id[$i].'", "'.$product_name[$i].'", "'.$product_qty[$i].'", "'.date("d-m-Y").'", "'.$plan_num[$i].'", "'.$product_key[$i].'", "MG- '.$_SESSION['login_user'].'", "'.$ItemId[$i].'")');
 						
 							$product = str_replace(" ","",$product_name[$i]);
 						
-						$sqli = mysqli_query($connectPHP, "SELECT * FROM `itempackinglist` WHERE REPLACE(ItemName, ' ', '') = '".$product."'");
+						// $sqli = mysqli_query($connectPHP, "SELECT * FROM `itempackinglist` WHERE REPLACE(ItemName, ' ', '') = '".$product."'");
 								
-							if(mysqli_num_rows($sqli) > 0){
+						// 	if(mysqli_num_rows($sqli) > 0){
 								
-								while ($rows = mysqli_fetch_assoc($sqli)) {
+						// 		while ($rows = mysqli_fetch_assoc($sqli)) {
 									
-									$sqlw = mysqli_query($connectPHP, "SELECT RackId FROM `tbl_rack` WHERE RackPlant LIKE '%Waiting%' AND RackGodown = 'Mahalgaon' AND RackCity = 'Nagpur'");
+						// 			$sqlw = mysqli_query($connectPHP, "SELECT RackId FROM `tbl_rack` WHERE RackPlant LIKE '%Waiting%' AND RackGodown = 'Kadoli' AND RackCity = 'Nagpur'");
 									
-									$roww = mysqli_fetch_assoc($sqlw);
+						// 			$roww = mysqli_fetch_assoc($sqlw);
 
 																
-								$PHPsql = mysqli_query($connectPHP, "INSERT INTO tbl_rackin(InRackId, InItem, InDescription, InPacket, InQty) VALUES ('".$roww['RackId']."', '".$rows['ItemName']."', '".$rows['PartName']."', '".$rows['PackingCode'].'/'.$rows['ItemPacket']."', '".$product_qty[$i]."')");
+						// 		$PHPsql = mysqli_query($connectPHP, "INSERT INTO tbl_rackin(InRackId, InItem, InDescription, InPacket, InQty) VALUES ('".$roww['RackId']."', '".$rows['ItemName']."', '".$rows['PartName']."', '".$rows['PackingCode'].'/'.$rows['ItemPacket']."', '".$product_qty[$i]."')");
 								
-								}
-							}
+						// 		}
+						// 	}
 						
 						
 
@@ -318,7 +335,7 @@
 
 			}
 			
-				/*
+				
 				else if($sql["plant"] == 'CNC' || $sql["plant"] == 'MB'){
 					
 					$result = mysqli_query($conn,"UPDATE tbl_assign_plan SET cnc_done='1',cnc_date='".$date."' WHERE tap_id = '".$val."'");
@@ -425,7 +442,7 @@
 					
 					}
 				}
-			*/
+			
 // Changes Packing to update packing_details
  				else if($sql["plant"] == 'Packing'){
 					
@@ -433,7 +450,7 @@
 				
 					if($result){
 						// Updataing Completion
-						$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' AND  pack_done='0'");
+						$query = mysqli_query($conn,"SELECT pln_id FROM tbl_assign_plan ap inner join tbl_assign a on a.as_id = ap.tas_id  WHERE tas_id = '".$_GET['id']."' AND  pack_done='0'");
 						$num_rows = mysqli_num_rows($query);
 						
 						if ($num_rows == 0)
@@ -620,7 +637,7 @@
 									<td width="7%">
 									
 									<?php 
-										$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Factory) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$result1['plan_num']."' AND fg_productKey = '".$key."' ");
+										$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Mahalgaon) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$result1['plan_num']."' AND fg_productKey = '".$key."' ");
 						
 										$sqlNew = mysqli_fetch_assoc($resultNew);
 										
@@ -740,13 +757,12 @@
 		<?php 
 		
 		
-		if($sql["plant"] == 'Wood Work'){
+		if($sql["plant"] == 'Cutting'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (cut_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
 		else if($sql["plant"] == 'Polish'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (bind_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
-		/*
 		else if($sql["plant"] == 'Painting'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (paint_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
@@ -755,10 +771,13 @@
 		}
 		else if($sql["plant"] == 'Assembly'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (assembly_done ='0' OR tap_revised ='1') order by tas_id ASC");				
-		} */
+		}
 		
 		else if($sql["plant"] == 'Packing'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (pack_done ='0' OR tap_revised ='1') order by tas_id ASC");				
+		}
+		else if($sql["plant"] == 'Wood Work'){
+			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (cut_done ='0' OR tap_revised ='1') order by tas_id ASC");				
 		}
 		
 		

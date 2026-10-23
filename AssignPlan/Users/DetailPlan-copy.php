@@ -12,15 +12,16 @@
  */
  include('conn.php');
  include("includes/session.php"); 
- error_reporting(0);
+ error_reporting(E_ALL);
  					// Create connection
 					$connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
 					
- 
+  $PHPsql = '';
+
   date_default_timezone_set("Asia/Calcutta");   
 	$time = date("h:i:s A");
 	$date = date('d/m/Y');
-	error_reporting(0);	
+	error_reporting(E_ALL);	
 		 $result = mysqli_query($conn,"SELECT * FROM tbl_plant WHERE p_id = '".$_SESSION['machine_id']."'");
 		$sql = mysqli_fetch_assoc($result);
 
@@ -42,7 +43,7 @@
 						$num_rows = mysqli_num_rows($query1);
 						
 					 if($num_rows == 0){
-						 $plan_details = $row['plan_details'];
+						$plan_details = $row['plan_details'];
 						$result1 = mysqli_query($conn,"INSERT INTO revise_plan(plan_id, plan_num, status, rev_reason, rev_num, rev_from, rev_date, rev_time)
 						values('".$row['plan_id']."', '".$row['plan_num']."',   '".$row['status']."',   '".$_POST['reason']."', '1',   '".$user."',   '".$date."',   '".$time."')");
 						
@@ -205,8 +206,6 @@
 
 	if (isset($_POST['submit'])){
 				
-		if (isset($_POST['plan_id_chk'])){
-			
 			if($sql['plant'] == 'Packing'){
 				//Production Entry
 					
@@ -217,29 +216,72 @@
 					$color			= $_POST['color'];
 					$product_qty 	= $_POST['product_qty'];
 					$plan_num 		= $_POST['plan_num'];
+					$product_key 		= $_POST['product_key'];
+					$ItemId 		= $_POST['ItemId'];
 						
 					foreach($partyName as $i => $vals){
 						
 						if($product_qty[$i] != '0' && $product_qty[$i] != ''){
 						
 							
-						$sqlp = mysqli_query($connectPHP,'INSERT INTO tbl_finishedgoods(fg_partyName, fg_orderNum, fg_productName, fg_Factory, fg_productionDate, fg_plan_num)
-						VALUES ("'.$vals.'", "'.$order_id[$i].'", "'.$product_name[$i].'", "'.$product_qty[$i].'", "'.date("d-m-Y").'", "'.$plan_num[$i].'")');
+						$sqlp = mysqli_query($connectPHP,'INSERT INTO tbl_finishedgoods(fg_partyName, fg_orderNum, fg_productName, fg_Mahalgaon, fg_productionDate, fg_plan_num, fg_productKey, fg_PackUser, fg_ItemId)
+						VALUES ("'.$vals.'", "'.$order_id[$i].'", "'.$product_name[$i].'", "'.$product_qty[$i].'", "'.date("d-m-Y").'", "'.$plan_num[$i].'", "'.$product_key[$i].'", "MG- '.$_SESSION['login_user'].'", "'.$ItemId[$i].'")');
+						
+							$product = str_replace(" ","",$product_name[$i]);
+						
+						$sqli = mysqli_query($connectPHP, "SELECT * FROM `itempackinglist` WHERE REPLACE(ItemName, ' ', '') = '".$product."'");
+								
+							if(mysqli_num_rows($sqli) > 0){
+								
+								while ($rows = mysqli_fetch_assoc($sqli)) {
+									
+									$sqlw = mysqli_query($connectPHP, "SELECT RackId FROM `tbl_rack` WHERE RackPlant LIKE '%Waiting%' AND RackGodown = 'Mahalgaon' AND RackCity = 'Nagpur'");
+									
+									$roww = mysqli_fetch_assoc($sqlw);
 
+																
+								$PHPsql = mysqli_query($connectPHP, "INSERT INTO tbl_rackin(InRackId, InItem, InDescription, InPacket, InQty) VALUES ('".$roww['RackId']."', '".$rows['ItemName']."', '".$rows['PartName']."', '".$rows['PackingCode'].'/'.$rows['ItemPacket']."', '".$product_qty[$i]."')");
+								
+								}
+							}
+						
+						
+
+
+							/* $sql1 = mysqli_query($conn, "SELECT * FROM product_name pn INNER JOIN product_details pd
+														on pn.prod_id = pd.prod_detail_id where pn.prod_name = '".$product_name[$i]."' AND pd.prod_material_type LIKE '%Packing%'");
+								
+							if(mysqli_num_rows($sql1) > 0){
+								
+								while ($rows = mysqli_fetch_assoc($sql1)) {
+										
+								
+								$size = $rows['prod_length'] . "*" . $rows['prod_width'] . "*" . $rows['prod_thick'];
+								
+								$PHPsql = mysqli_query($connectPHP, "INSERT INTO tbl_carton(c_ItemName, c_Description, c_Size, c_Qty, c_PlanNum, c_PackCode, c_Date, c_Completed) VALUES ('".$product_name[$i]."','".$rows['prod_description']."', '".$size."', '-".$product_qty[$i]."',  '".$plan_num[$i]."', '".$rows['prod_copies']."',  '".date('d-m-Y')."' , '2')");
+								
+
+								}
+							} */
 						}
 							
 					
 					}
 					
-					 mysqli_close($connectPHP); 
+					// mysqli_close($connectPHP); 
 
 					
 			}
 			
+
+		if (isset($_POST['plan_id_chk'])){
+			
 			
 			$plan = $_POST['plan_id_chk'];
+			
+			echo "<pre>";print_r($plan);echo "</pre>";
 			foreach($plan as $key=>$val){
-				if($sql["plant"] == 'Cutting'){
+				if($sql["plant"] == 'Wood Work'){
 					
 					$result = mysqli_query($conn,"UPDATE tbl_assign_plan SET cut_done='1',cut_date='".$date."' WHERE tap_id = '".$val."'");
 					
@@ -257,7 +299,7 @@
 
 				}
 			
-				else if($sql["plant"] == 'EdgeBinding'){
+				else if($sql["plant"] == 'Polish'){
 					
 					$result = mysqli_query($conn,"UPDATE tbl_assign_plan SET bind_done='1',bind_date='".$date."' WHERE tap_id = '".$val."'");
 					
@@ -276,7 +318,7 @@
 
 			}
 			
-				
+				/*
 				else if($sql["plant"] == 'CNC' || $sql["plant"] == 'MB'){
 					
 					$result = mysqli_query($conn,"UPDATE tbl_assign_plan SET cnc_done='1',cnc_date='".$date."' WHERE tap_id = '".$val."'");
@@ -383,9 +425,9 @@
 					
 					}
 				}
-			
+			*/
 // Changes Packing to update packing_details
-				else if($sql["plant"] == 'Packing'){
+ 				else if($sql["plant"] == 'Packing'){
 					
 					$result = mysqli_query($conn,"UPDATE tbl_assign_plan SET pack_done='1',pack_date='".$date."' WHERE tap_id = '".$val."'");
 				
@@ -398,34 +440,19 @@
 						{
 							$update = mysqli_query($conn, "UPDATE tbl_assign SET packing='1', complete_packDate= '".$date."' , complete_packTime = '".$time."' WHERE as_id ='".$_GET['id']."'");
 							
-							/* if($update){
-								
-								
-								
-								$result2 = mysqli_query($conn,"SELECT * FROM plan_tbl WHERE plan_num ='".$result1['plan_num']."'");
-						
-								$sql2 = mysqli_fetch_array($result2);
-								$details = explode(':', $sql2['plan_details']);
-								$details = json_decode($sql2['plan_details'],true);
-					
-						
-						
-								foreach ($details as $key => $value) {
-									$plan_update = mysqli_query($conn,"UPDATE packing_details SET pack_done='1' WHERE  party_name='".$value['party_name']."' AND product_name='".$value['product_name']."' AND order_no='".$value['order_id']."'");
-									
-									
-									// Query  For Stock
-									
-									
-									
-									//echo "</br> UPDATE packing_details SET pack_done='1' WHERE  party_name='".$value['party_name']."' AND product_name='".$value['product_name']."' AND order_no='".$value['order_id']."' </br>";
-									
-								} 	 
-								
-							}
-							 */
+
+							$querys = mysqli_query($conn,"SELECT * FROM plan_tbl inner join tbl_assign  on plan_id = pln_id   WHERE as_id ='".$_GET['id']."'");
+
+							$outPut= mysqli_fetch_assoc($querys);
 							
-						}
+											
+						$PHPsql  =  mysqli_query($connectPHP, "UPDATE tbl_carton SET c_BalQty = '', c_Qty =  c_Qty, c_Completed = '2' WHERE c_PlanNum  =  '".$outPut['plan_num']."' AND  c_Completed = '1'");
+
+
+							//	$PHPsql .= "INSERT INTO tbl_carton(c_ItemName, c_Size, c_Qty,  c_BalQty, c_Description, c_PlanNum, c_PackCode, c_Date, c_Completed, c_Godown, c_User) VALUES ('".$rows['c_ItemName']."', '".$rows['c_Size']."', '-".$Qty."', '',  '".$rows['c_Description']."',  '".$rows['c_PlanNum']."', '".$rows['c_PackCode']."',  '".date('d-m-Y')."' , '2' , 'Mahalgaon Godown', '".$_SESSION['login_user']."');";
+
+
+							}
 					
 					}
 					
@@ -433,8 +460,9 @@
 				}
 				//echo "Value : ".$val. "Key : " . $key;
 			}
+			mysqli_multi_query($connectPHP, $PHPsql);
 			$sucmsg	=	base64_encode(serialize("Plan Submitted successfully!"));
-			//header("Location:ViewPlans.php?sucmsg=$sucmsg");
+			header("Location:ViewPlans.php?sucmsg=$sucmsg");
 			exit; 
 		} else
 			{
@@ -507,7 +535,7 @@
 	
 <span>&nbsp; </span>
 <span>&nbsp; </span>
-<form method="POST" id="my-form" onsubmit="return confirm('Are you sure you want to submit this form?');" action="#">
+<form method="POST" id="my-form" onsubmit="return confirm('Are you sure you want to submit this form?');">
 	<div class="row margin-x-md">
 		<div class="col-md-10">	
 
@@ -525,21 +553,21 @@
 		<div class="col-md-2">	
 		 <!--<button type="submit" name="submit" class="load btn btn-success" form="my-form" >Submit</button>-->
 			<?php if($sql["plant"] == 'Packing'){ ?>
-		 <button type="button" class="btn btn-success" data-toggle="modal" data-target="#mySubmit">Submit</button>
-			<?php } else{ ?>
-				<button type="submit" name="submit" class="load btn btn-success" form="my-form" >Submit</button>
+		 <button type="button" class="btn btn-success submit-button" data-toggle="modal"  disabled="disabled" data-target="#mySubmit">Submit 1</button>
+			<?php } else { ?>
+				<button type="submit" name="submit" class="load btn btn-success submit-button" form="my-form" >Submit 2</button>
 			<?php
 				}
 			?>
 
-		 <button type="button" class="btn btn-info" data-toggle="modal" data-target="#myModal">Revise</button>
+		 <button type="button" class="btn btn-info submit-button" data-toggle="modal"  disabled="disabled" data-target="#myModal">Revise</button>
 		 
 		
 		</div>
 	</div>
 <div class="container">
   
-
+<?php if($sql["plant"] == 'Packing'){ ?>
   <!-- Modal  Submit -->
   <div class="modal fade" id="mySubmit" role="dialog">
     <div class="modal-dialog  modal-lg modal-dialog-scrollable">
@@ -592,19 +620,22 @@
 									<td width="7%">
 									
 									<?php 
-										$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Factory) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$result1['plan_num']."' ");
+										$resultNew = mysqli_query($connectPHP,"SELECT SUM(fg_Factory) AS TotalQty FROM tbl_finishedgoods WHERE fg_partyName  ='".$value['party_name']."' AND fg_orderNum = '".$value['order_id']."' AND fg_productName ='".$value['product_name']."' AND fg_plan_num = '".$result1['plan_num']."' AND fg_productKey = '".$key."' ");
 						
 										$sqlNew = mysqli_fetch_assoc($resultNew);
 										
 										$return = $sqlNew['TotalQty'] > 0 ? $sqlNew['TotalQty'] : 0;
 										
-										echo $return;
+										echo  $return;
+										
+										
 									?> 
 									
 									</td>
 									<td width="10%"> 
+									<?php if(($value['product_qty'] - $return) > 0){ ?>
 									
-										<input type='hidden' class="form-control col-md-2" name="party_name[]" value="<?php echo addslashes($value['party_name']);?>" /> 
+										<input type='hidden' class="form-control col-md-2" name="party_name[]" value="<?php echo htmlspecialchars(addslashes($value['party_name']));?>" /> 
 									
 										<input type='hidden' class="form-control col-md-2" name="order_id[]" value="<?php echo $value['order_id'];?>" /> 
 									
@@ -612,9 +643,14 @@
 									
 										<input type='hidden' class="form-control col-md-2" name="color[]" value="<?php echo trim($value['color']);?>" /> 
 										
-										<input type='number' class="form-control col-md-2" name="product_qty[]" min="0" max="<?php echo $value['product_qty'] - $return;?>"/> 
+										<input type='number' class="form-control col-md-2" name="product_qty[]"  max="<?php echo $value['product_qty'] - $return;?>" value="<?php echo $value['product_qty'] - $return;?>" required /> 
+										
+										<input type='hidden' class="form-control col-md-2" name="product_key[]"  value="<?php echo $key;?>" required /> 
 										
 										<input type='hidden' class="form-control col-md-2" name="plan_num[]" value="<?php echo $result1['plan_num'];?>"  /> 
+										
+										<input type='hidden' class="form-control col-md-2" name="ItemId[]" value="<?php echo isset($value['ItemOrderId']) ? $value['ItemOrderId'] : 0;?>"  /> 
+									<?php } ?>
 										
 									</td>
 								</tr>
@@ -644,12 +680,13 @@
 			</div>
         </div>
         <div class="modal-footer">
-		 <button type="submit" name="submit" class="load btn btn-success" form="my-form" >Submit</button>
+		 <button type="submit" name="submit" class="load btn btn-success" form="my-form" id="submit-3">Submit 3</button>
         </div>
       </div>
       
     </div>
   </div>
+<?php } ?>
    <!-- Modal  Submit End-->
   
   
@@ -669,7 +706,7 @@
           
         </div>
         <div class="modal-footer">
-		 <button type="submit" name="revise" class="load btn btn-warning" form="my-form">Submit</button>
+		 <button type="submit" name="revise" class="load btn btn-warning" form="my-form">Submit 4</button>
         </div>
       </div>
       
@@ -703,12 +740,13 @@
 		<?php 
 		
 		
-		if($sql["plant"] == 'Cutting'){
+		if($sql["plant"] == 'Wood Work'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (cut_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
-		else if($sql["plant"] == 'EdgeBinding'){
+		else if($sql["plant"] == 'Polish'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (bind_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
+		/*
 		else if($sql["plant"] == 'Painting'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (paint_done ='0' OR tap_revised ='1') order by tas_id ASC");
 		}
@@ -717,7 +755,7 @@
 		}
 		else if($sql["plant"] == 'Assembly'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (assembly_done ='0' OR tap_revised ='1') order by tas_id ASC");				
-		}
+		} */
 		
 		else if($sql["plant"] == 'Packing'){
 			$query = mysqli_query($conn,"SELECT * FROM tbl_assign_plan WHERE tas_id = '".$_GET['id']."' and (pack_done ='0' OR tap_revised ='1') order by tas_id ASC");				
@@ -796,7 +834,7 @@
 				echo '<input type="checkbox" checked="checked"  name="plan_id_chk[]"  disabled="disabled" >	';
 					}else{
 						?>
-				<input type="checkbox" checked="checked"  name="plan_id_chk[]" value="<?php echo $row["tap_id"]; ?>" >	
+				<input type="checkbox" checked="checked"   name="plan_id_chk[]" value="<?php echo $row["tap_id"]; ?>" >	
 			
 				<?php		
 					}
@@ -837,7 +875,13 @@
 
 
 			 
-		<script>
+<script>
+
+
+$("#submit-3").click(function(){
+  $("#submit-3").hide();
+});
+
 
 function popupOpenClose(popup) {
   /* Add div inside popup for layout if one doesn't exist */
@@ -874,6 +918,14 @@ $(document).ready(function() {
     popupOpenClose($(target));
   });
 });
+
+
+// Button Disable
+
+$(document).ready(function(){
+    $(".submit-button").prop("disabled", false);
+});
+
 </script>
 	 
 
@@ -941,7 +993,7 @@ $(document).ready(function() {
 		  }
 		</script>
 
-  <script type="text/javascript" charset="utf8" src="loader1.js"></script>
+<!--  <script type="text/javascript" charset="utf8" src="loader1.js"></script>-->
 
   
 </div>

@@ -1,0 +1,21 @@
+package-lock.json
+# Ignore Excel files
+*.xlsx
+*.xls
+
+# Ignore image files
+*.jpg
+*.jpeg
+*.png
+
+# Ignore text files
+*.txt
+# Ignore folders
+/xls_files/
+
+# Ignore specific files
+/handler/count.txt
+/image/Thumbs.db
+
+# Ignore all Thumbs.db files
+Thumbs.db
