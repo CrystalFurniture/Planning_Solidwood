@@ -4,7 +4,7 @@ include_once ('conn.php');
 $db = new DbConnect();
 $mysqli = $db -> getDbConnection();
 //$cust_id=1;
-$_SESSION["ProductInfo"] = '';
+$_SESSION["ProductInfo"] = array();   // array, not '' - appending with [] to a string is a fatal error on PHP 7+
 
 if ($mysqli -> connect_errno)
 {

@@ -14,7 +14,8 @@
  include("includes/session.php"); 
  error_reporting(E_ALL);
  					// Create connection
-					$connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
+					// Tally database connection (set in conn.php)
+					$connectPHP = getTallyConnection();
 					
   $PHPsql = '';
 
@@ -218,7 +219,10 @@
 					$plan_num 		= $_POST['plan_num'];
 					$product_key 		= $_POST['product_key'];
 					$ItemId 		= $_POST['ItemId'];
-						
+					$polish 		= isset($_POST['polish']) ? $_POST['polish'] : array();
+					$wood 			= isset($_POST['wood']) ? $_POST['wood'] : array();
+					$fabric 		= isset($_POST['fabric']) ? $_POST['fabric'] : array();
+
 					foreach($partyName as $i => $vals){
 						
 						if($product_qty[$i] != '0' && $product_qty[$i] != ''){
@@ -241,8 +245,13 @@
 								}
 							}
 
-						$sqlp = mysqli_query($connectPHP,'INSERT INTO tbl_finishedgoods(fg_partyName, fg_orderNum, fg_productName, fg_Mahalgaon, fg_productionDate, fg_plan_num, fg_productKey, fg_PackUser, fg_ItemId)
-						VALUES ("'.$vals.'", "'.$order_id[$i].'", "'.$product_name[$i].'", "'.$product_qty[$i].'", "'.date("d-m-Y").'", "'.$plan_num[$i].'", "'.$product_key[$i].'", "MG- '.$_SESSION['login_user'].'", "'.$ItemId[$i].'")');
+							$fgColorVal = mysqli_real_escape_string($connectPHP, isset($color[$i]) ? trim($color[$i]) : '');
+							$fgPolish = mysqli_real_escape_string($connectPHP, isset($polish[$i]) ? trim($polish[$i]) : '');
+							$fgWood   = mysqli_real_escape_string($connectPHP, isset($wood[$i]) ? trim($wood[$i]) : '');
+							$fgFabric = mysqli_real_escape_string($connectPHP, isset($fabric[$i]) ? trim($fabric[$i]) : '');
+
+						$sqlp = mysqli_query($connectPHP,'INSERT INTO tbl_finishedgoods(fg_partyName, fg_orderNum, fg_productName, fg_Color, fg_Polish, fg_Wood, fg_Fabric, fg_Mahalgaon, fg_productionDate, fg_plan_num, fg_productKey, fg_PackUser, fg_ItemId)
+						VALUES ("'.$vals.'", "'.$order_id[$i].'", "'.$product_name[$i].'", "'.$fgColorVal.'", "'.$fgPolish.'", "'.$fgWood.'", "'.$fgFabric.'", "'.$product_qty[$i].'", "'.date("d-m-Y").'", "'.$plan_num[$i].'", "'.$product_key[$i].'", "MG- '.$_SESSION['login_user'].'", "'.$ItemId[$i].'")');
 						
 							$product = str_replace(" ","",$product_name[$i]);
 						
@@ -607,6 +616,9 @@
 						<th>Order No</th>
 						<th>Product</th>
 						<th>Color</th>
+						<th>Polish</th>
+						<th>Wood</th>
+						<th>Fabric</th>
 						<th>Order Qty</th>
 						<th>Previous Qty</th>
 						<th>Qty</th>
@@ -633,6 +645,9 @@
 									<td width="10%"><?php echo $value['order_id'];?></td>
 									<td width="25%"><?php echo $value['product_name'];?> </td>
 									<td width="15%"><?php echo $value['color'];?> </td>
+									<td><?php echo isset($value['polish']) ? htmlspecialchars($value['polish']) : '';?> </td>
+									<td><?php echo isset($value['wood']) ? htmlspecialchars($value['wood']) : '';?> </td>
+									<td><?php echo isset($value['fabric']) ? htmlspecialchars($value['fabric']) : '';?> </td>
 									<td width="8%"><?php echo $value['product_qty'];?> </td>
 									<td width="7%">
 									
@@ -666,7 +681,11 @@
 										
 										<input type='hidden' class="form-control col-md-2" name="plan_num[]" value="<?php echo $result1['plan_num'];?>"  /> 
 										
-										<input type='hidden' class="form-control col-md-2" name="ItemId[]" value="<?php echo isset($value['ItemOrderId']) ? $value['ItemOrderId'] : 0;?>"  /> 
+										<input type='hidden' class="form-control col-md-2" name="ItemId[]" value="<?php echo isset($value['ItemOrderId']) ? $value['ItemOrderId'] : 0;?>"  />
+
+										<input type='hidden' name="polish[]" value="<?php echo isset($value['polish']) ? htmlspecialchars($value['polish']) : '';?>" />
+										<input type='hidden' name="wood[]" value="<?php echo isset($value['wood']) ? htmlspecialchars($value['wood']) : '';?>" />
+										<input type='hidden' name="fabric[]" value="<?php echo isset($value['fabric']) ? htmlspecialchars($value['fabric']) : '';?>" />
 									<?php } ?>
 										
 									</td>
@@ -684,6 +703,9 @@
 		<th>Order No</th>
 		<th>Product</th>
 		<th>Color</th>
+		<th>Polish</th>
+		<th>Wood</th>
+		<th>Fabric</th>
 		<th>Order Qty</th>
 		<th>Previous Qty</th>
 		<th>Qty</th>

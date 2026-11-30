@@ -14,7 +14,8 @@
  include("includes/session.php"); 
  error_reporting(0);
  					// Create connection
-					$connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
+					// Tally database connection (set in conn.php)
+$connectPHP = getTallyConnection();
 					
  
   date_default_timezone_set("Asia/Calcutta");   

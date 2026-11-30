@@ -34,9 +34,18 @@ $_SESSION['ProdQty'] = $_POST['product_value_array'];
 
 	foreach ($item_id_array as $key => $item_id)
 	{
-		$stmt = $mysqli->query("SELECT item_qty,item_code,item_bal_qty FROM sale_order_details WHERE item_no_id ='".$item_id."'");
+		$no_polish[$key] = '';
+		$no_wood[$key]   = '';
+		$no_fabric[$key] = '';
+
+		$stmt = $mysqli->query("SELECT item_qty,item_code,item_bal_qty,item_polish,item_wood,item_fabric FROM sale_order_details WHERE item_no_id ='".$item_id."'");
 		if($result = $stmt->fetch_assoc())
 		{
+			// Polish / Wood / Fabric imported from the order - carried into the plan
+			$no_polish[$key] = (string) $result['item_polish'];
+			$no_wood[$key]   = (string) $result['item_wood'];
+			$no_fabric[$key] = (string) $result['item_fabric'];
+
 			$item_qty = $result['item_qty'];
 			$item_code = $mysqli -> real_escape_string($result['item_code']); 
 			$item_code = str_replace(' ', '', $item_code);
@@ -274,6 +283,9 @@ if (is_array($product_name) || is_object($product_name))
     $show_detail_array[$key]['color'] = $product_color_array[$key];
     $show_detail_array[$key]['product_qty'] = $no_qty[$key];
     $show_detail_array[$key]['ItemOrderId'] = $ItemOrderId[$key];
+    $show_detail_array[$key]['polish'] = isset($no_polish[$key]) ? $no_polish[$key] : '';
+    $show_detail_array[$key]['wood'] = isset($no_wood[$key]) ? $no_wood[$key] : '';
+    $show_detail_array[$key]['fabric'] = isset($no_fabric[$key]) ? $no_fabric[$key] : '';
     // end of for loop
 	}
 }

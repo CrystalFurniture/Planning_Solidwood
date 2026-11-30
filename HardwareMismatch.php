@@ -6,12 +6,8 @@ set_time_limit(0);
 include_once('conn.php');
 $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 
-$servername = 'localhost';
-$username = 'root';
-$password = '';
-$dbname =  'tally_io';
-// Create connection
-$connectPHP = mysqli_connect($servername, $username, $password, $dbname);
+// Tally database connection (set in conn.php)
+$connectPHP = getTallyConnection();
 
 
 

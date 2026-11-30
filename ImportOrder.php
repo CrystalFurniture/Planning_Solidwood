@@ -1,13 +1,9 @@
 <?php
-include 'conn.php';
-$servername = 'localhost';
-$username = 'root';
-$password = '';
-$dbname =  'tally_io';
-// Create connection
+include_once 'conn.php';
 date_default_timezone_set("Asia/Kolkata");
 
-$connectPHP = mysqli_connect($servername, $username, $password, $dbname);
+// Tally database connection (set in conn.php)
+$connectPHP = getTallyConnection();
 
 
 
@@ -22,6 +18,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 
  $result = [];
  
+ // ordereport view includes timestamp and ProductPolish / ProductWood / ProductFabric
  $stmt = mysqli_query($connectPHP, "SELECT * FROM ordereport where STR_TO_DATE(timestamp, '%Y-%m-%d %H:%i:%s') BETWEEN '".$from."' AND '".$to."' ORDER BY torder_id DESC");
 
  
@@ -58,6 +55,9 @@ error_reporting(E_ALL);
 		    $productDesc   = mysqli_real_escape_string($connectPHP, $value['ProductDescription']);
 		    $productColor  = mysqli_real_escape_string($connectPHP, $value['ProductColor']);
 		    $productSize   = mysqli_real_escape_string($connectPHP, $value['ProductSize']);
+		    $productPolish = mysqli_real_escape_string($connectPHP, trim((string) $value['ProductPolish']));
+		    $productWood   = mysqli_real_escape_string($connectPHP, trim((string) $value['ProductWood']));
+		    $productFabric = mysqli_real_escape_string($connectPHP, trim((string) $value['ProductFabric']));
 		    $productQty    = $value['product_quantity'];
 		    $productBalQty = $value['product_BalQty'];
 		    $orderDate     = $value['creation_date'];
@@ -130,10 +130,16 @@ error_reporting(E_ALL);
 		        // Existing line created without OrderItemId (manual / xls upload) - link it to the imported order item
 		        if (trim($row_detail['OrderItemId']) == '' || $row_detail['OrderItemId'] == '0') {
 		            mysqli_query($conn, 'UPDATE ' . SALE_ORDER_DETAILS . ' SET OrderItemId = "' . $OrderItemId . '" WHERE item_no_id = "' . $detail_id . '"');
+		            $row_detail['OrderItemId'] = $OrderItemId;
+		        }
+
+		        // Bring Polish / Wood / Fabric over from the order (only for the line that belongs to this order item)
+		        if ($row_detail['OrderItemId'] == $OrderItemId) {
+		            mysqli_query($conn, 'UPDATE ' . SALE_ORDER_DETAILS . ' SET item_polish = "' . $productPolish . '", item_wood = "' . $productWood . '", item_fabric = "' . $productFabric . '" WHERE item_no_id = "' . $detail_id . '"');
 		        }
 
 		    } else {
-		        $stmt = 'INSERT INTO ' . SALE_ORDER_DETAILS . ' (order_id, OrderItemId, item_code,item_description,item_size,item_color_id,item_qty,production_qty,item_bal_qty,item_std) VALUES ("' . $order_id . '", "' . $OrderItemId . '", "' . $productName . '", "' . $productDesc . '", "' . $productSize . '", "' . $color_id . '", "' . $productQty . '", "' . $productBalQty . '", "' . $productBalQty . '", "S")';
+		        $stmt = 'INSERT INTO ' . SALE_ORDER_DETAILS . ' (order_id, OrderItemId, item_code,item_description,item_size,item_color_id,item_polish,item_wood,item_fabric,item_qty,production_qty,item_bal_qty,item_std) VALUES ("' . $order_id . '", "' . $OrderItemId . '", "' . $productName . '", "' . $productDesc . '", "' . $productSize . '", "' . $color_id . '", "' . $productPolish . '", "' . $productWood . '", "' . $productFabric . '","' . $productQty . '", "' . $productBalQty . '", "' . $productBalQty . '", "S")';
 		        
 		        mysqli_query($conn, $stmt);
 		        
@@ -204,6 +210,9 @@ error_reporting(E_ALL);
 	            <th>Order Date</th>
 	            <th>Product Name</th>
 	            <th>Description</th>
+	            <th>Polish</th>
+	            <th>Wood</th>
+	            <th>Fabric</th>
 	            <th>Quantity</th>
 	            <th>To Be Imported</th>
         	</tr>
@@ -218,6 +227,9 @@ foreach($result as $key => $value){     ?>
             <td><?= $value['creation_date'] ?></td>
             <td><?= $value['ProductName']; ?></td>
             <td><?= $value['ProductDescription']; ?></td>
+            <td><?= htmlspecialchars((string) $value['ProductPolish']); ?></td>
+            <td><?= htmlspecialchars((string) $value['ProductWood']); ?></td>
+            <td><?= htmlspecialchars((string) $value['ProductFabric']); ?></td>
             <td><?= $value['product_quantity']; ?></td>
 			<td style="text-align: center;">
 	          <input type="checkbox" name="OrderNum_chk[]" value="<?= $value['torder_id']; ?>"> 
@@ -228,7 +240,7 @@ foreach($result as $key => $value){     ?>
 
 	</tbody>
 	<tr>
-		<td style="text-align: center;" colspan="6">
+		<td style="text-align: center;" colspan="10">
 	          <input type="submit" class="btn btn-success" name="ImportOrderNum" value="Import"> 
           </td>
 	</tr>

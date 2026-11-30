@@ -2,7 +2,8 @@
  //cart.php  
  session_start();  
  include_once 'conn.php';
- $connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
+ // Tally database connection (set in conn.php)
+$connectPHP = getTallyConnection();
 error_reporting(E_ALL);
 
 $PHPsql= '';

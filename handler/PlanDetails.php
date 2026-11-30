@@ -50,7 +50,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 					 
 					
 						 <tr>
-						 <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;">
+						 <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;">
 						 <?= $planNum?>
 						 </td>
 						 </tr>
@@ -60,6 +60,9 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
                             <td> Product Name </td>
                             <td> Product description </td>
                             <td> Color </td>
+                            <td> Polish </td>
+                            <td> Wood </td>
+                            <td> Fabric </td>
                             <td> Product QTY </td>
                         </tr>
 
@@ -74,6 +77,9 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
                                 <td> <?php echo $prod_info_value['product_name']; ?> </td>
                                 <td> <?php echo $prod_info_value['prod_des']; ?> </td>
                                 <td> <?php echo $prod_info_value['color']; ?> </td>
+                                <td> <?php echo isset($prod_info_value['polish']) ? htmlspecialchars($prod_info_value['polish']) : ''; ?> </td>
+                                <td> <?php echo isset($prod_info_value['wood']) ? htmlspecialchars($prod_info_value['wood']) : ''; ?> </td>
+                                <td> <?php echo isset($prod_info_value['fabric']) ? htmlspecialchars($prod_info_value['fabric']) : ''; ?> </td>
                                 <td> <?php echo $prod_info_value['product_qty']; ?> </td>
                             </tr>
  
@@ -82,13 +88,13 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 							}
 							?>
                          <tr>
-                            <td colspan="6" style=" text-align: right;"> <?= ($row['commitmentDate'] != '')? 'Commited Date : '.$row['commitmentDate'] : '' ?> </td>
+                            <td colspan="9"style=" text-align: right;"> <?= ($row['commitmentDate'] != '')? 'Commited Date : '.$row['commitmentDate'] : '' ?> </td>
                         </tr>
                          <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;"></td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;"></td>
                         </tr>
                          <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;">Packing Details</td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;">Packing Details</td>
                         </tr>
                         <?php
 						foreach ($result as $keys => $values) { 
@@ -96,10 +102,10 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 								
 						?>
                             <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;padding: 0px!important;margin: 0px !important;"><?= $values['product_name'] ?> </td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;padding: 0px!important;margin: 0px !important;"><?= $values['product_name'] ?> </td>
 							</tr>
 							<tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center; padding: 0px!important;margin: 0px !important;">
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center; padding: 0px!important;margin: 0px !important;">
                             <table class="prod_info_table_class" width="100%">
                                 <tr>
                                     <td style="width: 60%;">Packet Name</td>
@@ -139,10 +145,10 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
                       
 <!---------------------------------------Edgebanding-------------------------------------------->
                          <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;"></td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;"></td>
                         </tr>
                          <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;">Edgebanding Details</td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;">Edgebanding Details</td>
                         </tr>
                         <?php
 						foreach ($result as $keys => $values) {
@@ -150,10 +156,10 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
 								
 						?>
                             <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;padding: 0px!important;margin: 0px !important;"><?= $values['product_name'] ?> </td>
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;padding: 0px!important;margin: 0px !important;"><?= $values['product_name'] ?> </td>
 							</tr>
 							<tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center; padding: 0px!important;margin: 0px !important;">
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center; padding: 0px!important;margin: 0px !important;">
                             <table class="prod_info_table_class" width="100%">
                                 <tr>
                                     <td style="width: 50%;">Edgebanding Name</td>
@@ -190,7 +196,7 @@ $conn = mysqli_connect(HOST_NAME,USER_NAME,PASSWORD,DB_NAME);
                       
 
                         <tr>
-                            <td colspan="6" style="font-size: 14px; font-weight: 900;  text-align: center;">
+                            <td colspan="9"style="font-size: 14px; font-weight: 900;  text-align: center;">
                             <table class="prod_info_table_class" width="100%">
                                 <tr>
                                     <td>Cutting</td>

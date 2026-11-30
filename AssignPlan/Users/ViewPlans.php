@@ -12,7 +12,8 @@
  */
  include('conn.php');
   include("includes/session.php"); 
-$connectPHP = mysqli_connect('localhost', 'root', '', 'tally_io');
+// Tally database connection (set in conn.php)
+$connectPHP = getTallyConnection();
 
 	$result = mysqli_query($conn,"SELECT * FROM tbl_plant WHERE p_id = '".$_SESSION['machine_id']."'");
 	$sql = mysqli_fetch_assoc($result);
